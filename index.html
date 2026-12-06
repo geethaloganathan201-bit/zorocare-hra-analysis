@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZoroCare | Smart Health Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- BMI Chart Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">Zoro<span>Care</span></h2>
+
+        <p class="sub">SMART HEALTHCARE</p>
+
+        <nav>
+            <a class="active" href="#home">▦ Dashboard</a>
+            <a href="#calculator">⚖ BMI Analysis</a>
+            <a href="#lifestyle">♡ Lifestyle</a>
+            <a href="#history">▥ BMI History</a>
+            <a href="#recommendations">✦ Recommendations</a>
+            <a href="#assistant">✧ AI Assistant</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR HEALTH MATTERS</p>
+            <h3>Stay Healthy.<br>Stay Strong.</h3>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main" id="home">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <h1>Health Dashboard</h1>
+                <p>Monitor your wellness with ZoroCare</p>
+            </div>
+
+            <div class="profile">Z</div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div>
+                <span>WELCOME TO ZOROCARE</span>
+
+                <h2>
+                    Your Health Journey<br>
+                    Starts Here.
+                </h2>
+
+                <p>
+                    Understand your body.
+                    Track your progress. Live better.
+                </p>
+            </div>
+
+            <div class="welcome-icon">♡</div>
+
+        </section>
+
+
+        <!-- BMI OVERVIEW -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>YOUR BMI</span>
+                <h2 id="bmiValue">--</h2>
+                <p>Body Mass Index</p>
+            </div>
+
+            <div class="stat-card">
+                <span>BMI CATEGORY</span>
+                <h2 id="category">--</h2>
+                <p>Current classification</p>
+            </div>
+
+            <div class="stat-card">
+                <span>HEALTH STATUS</span>
+                <h2 id="status">Pending</h2>
+                <p>Based on BMI</p>
+            </div>
+
+        </section>
+
+
+        <!-- BMI CALCULATOR AND RESULT -->
+        <div class="content-grid">
+
+            <!-- BMI INPUT -->
+            <section class="panel" id="calculator">
+
+                <h2>BMI Calculator</h2>
+
+                <p class="muted">
+                    Enter your personal measurements
+                </p>
+
+                <form id="bmiForm">
+
+                    <label for="age">Age</label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        min="2"
+                        max="120"
+                        placeholder="Enter age"
+                        required
+                    >
+
+                    <label for="gender">Gender</label>
+
+                    <select id="gender" required>
+
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+
+                    </select>
+
+                    <label for="height">Height (cm)</label>
+
+                    <input
+                        type="number"
+                        id="height"
+                        min="50"
+                        max="250"
+                        step="0.1"
+                        placeholder="Example: 165"
+                        required
+                    >
+
+                    <label for="weight">Weight (kg)</label>
+
+                    <input
+                        type="number"
+                        id="weight"
+                        min="10"
+                        max="500"
+                        step="0.1"
+                        placeholder="Example: 60"
+                        required
+                    >
+
+                    <button type="submit">
+                        Analyze My BMI →
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- BMI RESULT -->
+            <section class="panel">
+
+                <h2>BMI Result Analysis</h2>
+
+                <p class="muted">
+                    Your body mass index
+                </p>
+
+                <div class="bmi-circle">
+
+                    <div>
+                        <h1 id="resultNumber">--</h1>
+                        <p>BMI SCORE</p>
+                    </div>
+
+                </div>
+
+                <h3 id="resultCategory">
+                    Waiting for analysis
+                </h3>
+
+                <p id="advice" class="advice">
+                    Enter your details to view your BMI.
+                </p>
+
+
+                <!-- BMI RANGE -->
+                <div class="range">
+
+                    <div class="range-bar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="range-labels">
+                        <small>Underweight</small>
+                        <small>Normal</small>
+                        <small>Overweight</small>
+                        <small>Obese</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ADVANCED HEALTH METRICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>HEALTHY WEIGHT RANGE</span>
+                <h2 id="healthyRange">--</h2>
+                <p>Estimated weight in kg</p>
+            </div>
+
+            <div class="stat-card">
+                <span>WEIGHT DIFFERENCE</span>
+                <h2 id="weightDifference">--</h2>
+                <p>Relative to healthy range</p>
+            </div>
+
+            <div class="stat-card">
+                <span>LIFESTYLE SCORE</span>
+                <h2 id="lifestyleScore">--</h2>
+                <p>Daily habit indicator</p>
+            </div>
+
+        </section>
+
+
+        <!-- LIFESTYLE ANALYZER -->
+        <section class="panel" id="lifestyle">
+
+            <h2>Daily Lifestyle Analyzer</h2>
+
+            <p class="muted">
+                Track your everyday wellness habits
+            </p>
+
+            <div class="lifestyle-grid">
+
+                <div>
+
+                    <label for="water">
+                        Water Intake (Litres)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="water"
+                        min="0"
+                        max="15"
+                        step="0.1"
+                        placeholder="Example: 2"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label for="sleep">
+                        Sleep Duration (Hours)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sleep"
+                        min="0"
+                        max="24"
+                        step="0.5"
+                        placeholder="Example: 8"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label for="exercise">
+                        Exercise (Minutes)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="exercise"
+                        min="0"
+                        max="1440"
+                        placeholder="Example: 30"
+                    >
+
+                </div>
+
+            </div>
+
+            <button type="button" id="analyzeLifestyle">
+                Analyze Lifestyle →
+            </button>
+
+            <p id="lifestyleAdvice" class="advice">
+                Enter your daily habits to analyze your lifestyle.
+            </p>
+
+        </section>
+
+
+        <!-- BMI HISTORY -->
+        <section class="panel" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>BMI Progress History</h2>
+
+                    <p class="muted">
+                        Your saved BMI records
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="small-btn"
+                    id="downloadReport"
+                >
+                    Download Report ↓
+                </button>
+
+            </div>
+
+
+            <!-- BMI CHART -->
+            <div class="chart-container">
+
+                <canvas id="bmiChart"></canvas>
+
+            </div>
+
+
+            <!-- HISTORY RECORDS -->
+            <div id="historyList" class="history-list">
+
+                No previous records available.
+
+            </div>
+
+
+            <button
+                type="button"
+                class="secondary-btn"
+                id="clearHistory"
+            >
+                Clear History
+            </button>
+
+        </section>
+
+
+        <!-- SMART RECOMMENDATIONS -->
+        <section class="panel" id="recommendations">
+
+            <h2>ZoroCare Smart Recommendations</h2>
+
+            <p class="muted">
+                General wellness suggestions based on your analysis
+            </p>
+
+            <div id="smartRecommendations">
+
+                Complete your BMI analysis to receive suggestions.
+
+            </div>
+
+        </section>
+
+
+        <!-- AI HEALTH ASSISTANT -->
+        <section class="panel assistant" id="assistant">
+
+            <span class="assistant-tag">
+                ZOROCARE SMART ASSISTANT
+            </span>
+
+            <h2>Ask ZoroCare</h2>
+
+            <p>
+                Get general information about BMI and healthy habits.
+            </p>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="chat-box" id="chatBox">
+
+                <p class="bot-message">
+                    Hi! I'm ZoroCare Assistant.
+                    Ask me about BMI and wellness.
+                </p>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <div class="chat-input">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask a health-related question..."
+                >
+
+                <button
+                    type="button"
+                    id="sendMessage"
+                >
+                    Send
+                </button>
+
+            </div>
+
+            <small class="muted">
+                Demo assistant. It does not provide medical diagnosis.
+            </small>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            © 2026 ZoroCare | Your Health, Our Priority
+
+            <br>
+
+            For educational wellness information only.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
